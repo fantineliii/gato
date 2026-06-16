@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Me desculpa?</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: white;
+      font-family: "Times New Roman", Times, serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 420px;
+      max-width: 92vw;
+      text-align: center;
+      position: relative;
+    }
+
+    img {
+      width: 320px;
+      height: 320px;
+      max-width: 86vw;
+      object-fit: cover;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin-bottom: 26px;
+    }
+
+    .buttons {
+      height: 120px;
+      position: relative;
+    }
+
+    button {
+      border: 0;
+      color: white;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: bold;
+      cursor: pointer;
+      position: absolute;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    #yes {
+      left: 72px;
+      width: 72px;
+      height: 62px;
+      background: #08a30d;
+      font-size: 32px;
+      border-radius: 4px;
+    }
+
+    #no {
+      left: 160px;
+      width: 170px;
+      height: 34px;
+      background: #f02b18;
+      font-size: 12px;
+      border-radius: 5px;
+      transition: 0.2s;
+    }
+
+    .final {
+      display: none;
+      font-size: 25px;
+      font-weight: bold;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <img id="cat" src="assets/gato1.png" alt="Gato triste">
+
+    <h1 id="question">Me desculpa?</h1>
+
+    <div class="buttons" id="buttons">
+      <button id="yes">Sim</button>
+      <button id="no">Não</button>
+    </div>
+
+    <div class="final" id="final">Obrigado, amor ❤️</div>
+  </main>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const question = document.getElementById("question");
+    const cat = document.getElementById("cat");
+    const buttons = document.getElementById("buttons");
+    const finalText = document.getElementById("final");
+
+    const phrases = [
+      "Tem certeza?",
+      "Absoluta?",
+      "Pensa com carinho...",
+      "Não tem volta",
+      "Olha o gatinho :(",
+      "Vai me perdoar não?",
+      "Última chance",
+      "Certeza mesmo?",
+      "Por favorzinho?",
+      "Me perdoa vai"
+    ];
+
+    const photos = [
+      "assets/gato1.png",
+      "assets/gato2.png",
+      "assets/gato3.png",
+      "assets/gato4.png",
+      "assets/gato5.png"
+    ];
+
+    const positions = [
+      { left: 178, top: 0 },
+      { left: 118, top: 58 },
+      { left: 210, top: 72 },
+      { left: 14, top: 36 },
+      { left: 166, top: 38 },
+      { left: 82, top: 4 }
+    ];
+
+    let clicks = 0;
+
+    noButton.addEventListener("click", () => {
+      noButton.textContent = phrases[clicks % phrases.length];
+      cat.src = photos[clicks % photos.length];
+
+      const place = positions[clicks % positions.length];
+      noButton.style.left = place.left + "px";
+      noButton.style.top = place.top + "px";
+
+      clicks++;
+    });
+
+    yesButton.addEventListener("click", () => {
+      question.textContent = "Obrigado meu Deus do céu pai amado Nossa Senhora meu Deus";
+      cat.src = "assets/gato-final.png";
+      buttons.style.display = "none";
+      finalText.style.display = "block";
+    });
+  </script>
+</body>
+</html>
